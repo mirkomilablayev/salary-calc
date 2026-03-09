@@ -30,7 +30,10 @@ function App() {
       <header className="header fade-in">
         <div className="branding">
           <Logo />
-          <span className="brand-text">salarycalc.uz</span>
+          <div className="brand-name-group">
+            <span className="brand-text">salarycalc.uz</span>
+            <span className="brand-tagline">{t.tagline}</span>
+          </div>
         </div>
 
         <div className="language-switcher glass-panel">

@@ -4,7 +4,8 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 100%;
+  min-height: 100dvh;
+  padding-bottom: 2rem;
 }
 
 .content {
@@ -72,6 +73,22 @@
   font-size: 1.25rem;
   letter-spacing: -0.02em;
   font-family: var(--font-sans);
+}
+
+.brand-name-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.brand-tagline {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  opacity: 0.75;
+  font-family: var(--font-mono);
 }
 
 .language-switcher {
@@ -385,36 +402,253 @@ input[type="number"]:focus {
 
 /* Footer */
 .footer {
-  position: absolute;
-  bottom: 2rem;
+  position: relative;
+  margin-top: auto;
+  padding: 1.5rem 0 1rem;
   color: var(--text-secondary);
   font-size: 0.9rem;
   opacity: 0.6;
+  text-align: center;
 }
 
-/* Mobile Responsiveness */
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+/* ── Tablet / large phone landscape (≤ 768px) ── */
 @media (max-width: 768px) {
+  .header {
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .content {
+    gap: 1.25rem;
+    padding-top: 6rem;
+    /* push below header */
+    padding-bottom: 1rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .main-logo-container .logo-icon {
+    width: 48px;
+    height: 48px;
+  }
+
   .time-display {
+    font-size: 3.5rem;
+  }
+
+  .btn-calc,
+  .btn-primary,
+  .btn-secondary,
+  .btn-reset {
+    padding: 0.85rem 2rem;
+    font-size: 1rem;
+  }
+
+  .form-card {
+    padding: 2rem 1.5rem;
+    margin: 0 1rem;
+    max-width: calc(100vw - 2rem);
+  }
+
+  .form-card h2 {
+    font-size: 1.5rem;
+  }
+
+  .money-display .amount {
     font-size: 3rem;
   }
 
+  .money-display .currency {
+    font-size: 1.75rem;
+  }
+
+  .elapsed-mini {
+    font-size: 1.1rem;
+  }
+
+  .amount-row {
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ── Small phone portrait (≤ 480px) ── */
+@media (max-width: 480px) {
+  .header {
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .logo-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-text {
+    font-size: 1rem;
+  }
+
+  .brand-tagline {
+    font-size: 0.55rem;
+  }
+
+  .language-switcher button {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.72rem;
+  }
+
+  .content {
+    gap: 1rem;
+    padding-top: 5.5rem;
+  }
+
+  .main-logo-container .logo-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .time-display {
+    font-size: 2.6rem;
+  }
+
+  .btn-calc,
+  .btn-primary,
+  .btn-secondary {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .btn-reset {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .form-card {
+    padding: 1.5rem 1rem;
+    margin: 0 0.5rem;
+    max-width: calc(100vw - 1rem);
+    border-radius: 16px;
+  }
+
+  .form-card h2 {
+    font-size: 1.25rem;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .currency-select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    min-width: unset;
+  }
+
+  input[type="number"] {
+    font-size: 1.25rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .button-group {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .button-group>button {
+    width: 100%;
+  }
+
+  .amount-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
 
   .money-display .amount {
     font-size: 2.5rem;
   }
 
   .money-display .currency {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
+    margin-right: 0;
   }
 
-  .form-card {
-    padding: 2rem;
-    margin: 1rem;
+  .elapsed-mini {
+    font-size: 0.9rem;
   }
 
+  .per-second-display {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .earnings-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+
+  .earnings-subtitle {
+    font-size: 0.75rem;
+    padding: 0 0.5rem;
+  }
+
+  .divider {
+    margin: 0.75rem auto;
+  }
+
+  .share-group {
+    margin-top: 1.25rem;
+  }
+}
+
+/* ── Extra-small phones (≤ 360px) ── */
+@media (max-width: 360px) {
   .header {
-    top: 1rem;
-    right: 1rem;
+    top: 0.5rem;
+    left: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .brand-text {
+    font-size: 0.9rem;
+  }
+
+  .brand-tagline {
+    display: none;
+    /* too cramped — hide tagline at 360px */
+  }
+
+  .language-switcher {
+    gap: 0.25rem;
+    padding: 0.35rem;
+  }
+
+  .language-switcher button {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.68rem;
+  }
+
+  .time-display {
+    font-size: 2rem;
+  }
+
+  .money-display .amount {
+    font-size: 2rem;
+  }
+
+  .content {
+    padding-top: 5rem;
   }
 }
 
